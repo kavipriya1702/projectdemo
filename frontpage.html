@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedEvac Drone | Secure Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0f1c2e, #060b17);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        /* Card */
+        .login-card {
+            width: 420px;
+            padding: 40px 35px;
+            background: linear-gradient(180deg, rgba(15,28,46,0.9), rgba(10,18,32,0.9));
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #16c5ff, #1b74ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo svg {
+            width: 44px;
+            height: 44px;
+            fill: #ffffff;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #9fb3c8;
+            margin-bottom: 28px;
+        }
+
+        /* Security Badge */
+        .security-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(22, 197, 255, 0.12);
+            border: 1px solid rgba(22, 197, 255, 0.25);
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            color: #66e0ff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Button */
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.55);
+        }
+
+        /* Info text */
+        .info {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #7f93aa;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #5f738b;
+        }
+
+        .footer span {
+            color: #00d1ff;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                width: 90%;
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <!-- Logo -->
+    <div class="logo">
+        <!-- Plane Icon -->
+        <svg viewBox="0 0 24 24">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3-1 3 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+    </div>
+
+    <h1>MedEvac Drone</h1>
+    <div class="subtitle">Emergency Medical Supply Control System</div>
+
+    <!-- Security -->
+    <div class="security-box">
+        🔒 Secure Authentication Required
+    </div>
+
+    <!-- Button -->
+    <button class="login-btn">Secure Login</button>
+
+    <!-- Info -->
+    <div class="info">
+        This system uses Internet Identity for secure, decentralized authentication
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        © 2025. Built by <span>TechTitans</span>
+    </div>
+
+</div>
+
+</body>
+</html>

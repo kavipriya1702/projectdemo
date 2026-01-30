@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soldier Registration</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0f1c2e, #060b17);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+        .form-card {
+            width: 420px;
+            padding: 40px 35px;
+            background: linear-gradient(180deg, rgba(15,28,46,0.9), rgba(10,18,32,0.9));
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: #ffffff;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        label {
+            color: #9fb3c8;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(22, 197, 255, 0.08);
+            border: 1px solid rgba(22, 197, 255, 0.25);
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+        input::placeholder {
+            color: #6b7c92;
+        }
+        input:focus {
+            outline: none;
+            border-color: rgba(22, 197, 255, 0.5);
+            background: rgba(22, 197, 255, 0.12);
+        }
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.55);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h1>Register Soldier</h1>
+        <form method="POST">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter soldier name" required>
+            
+            <label for="soldier_id">Soldier ID</label>
+            <input type="text" id="soldier_id" name="soldier_id" placeholder="Enter soldier ID" required>
+            
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+    </div>
+</body>
+</html>

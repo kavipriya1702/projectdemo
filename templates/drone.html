@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Medical Drone System</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0f1c2e, #060b17);
+            color: #ffffff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #16c5ff;
+        }
+        .header p {
+            color: #9fb3c8;
+            font-size: 14px;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+        }
+        .control-panel {
+            background: linear-gradient(180deg, rgba(15,28,46,0.9), rgba(10,18,32,0.9));
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(22, 197, 255, 0.2);
+            height: fit-content;
+        }
+        .control-panel h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #16c5ff;
+        }
+        .control-group {
+            margin-bottom: 18px;
+        }
+        .control-group label {
+            display: block;
+            color: #9fb3c8;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .control-group input,
+        .control-group .slider-value {
+            width: 100%;
+        }
+        input[type="number"],
+        input[type="password"] {
+            padding: 12px;
+            background: rgba(22, 197, 255, 0.08);
+            border: 1px solid rgba(22, 197, 255, 0.25);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(22, 197, 255, 0.2);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #16c5ff;
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #16c5ff;
+            cursor: pointer;
+            border: none;
+        }
+        .slider-value {
+            text-align: right;
+            color: #16c5ff;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        .start-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #16c5ff, #1b74ff);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 25px rgba(22, 197, 255, 0.3);
+        }
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(22, 197, 255, 0.4);
+        }
+        .start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .mission-display {
+            background: linear-gradient(180deg, rgba(15,28,46,0.9), rgba(10,18,32,0.9));
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(22, 197, 255, 0.2);
+        }
+        .mission-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .info-card {
+            background: rgba(22, 197, 255, 0.08);
+            border: 1px solid rgba(22, 197, 255, 0.25);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .info-label {
+            color: #9fb3c8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .info-value {
+            color: #16c5ff;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .map-container {
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(22, 197, 255, 0.2);
+            margin-top: 20px;
+        }
+        .map-container #map {
+            height: 100%;
+            width: 100%;
+        }
+        .status-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+        .status-message.success {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            color: #86efac;
+            display: block;
+        }
+        .status-message.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+            display: block;
+        }
+        .status-message.info {
+            background: rgba(22, 197, 255, 0.2);
+            border: 1px solid rgba(22, 197, 255, 0.5);
+            color: #66e0ff;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .mission-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚁 Emergency Medical Delivery Drone System</h1>
+            <p>Professional Simulation | Fleet Management | Live Weather | Analytics</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h2>Mission Control</h2>
+                
+                <div class="control-group">
+                    <label>Base Latitude</label>
+                    <input type="number" id="baseLat" value="12.9716" step="0.0001">
+                </div>
+                
+                <div class="control-group">
+                    <label>Base Longitude</label>
+                    <input type="number" id="baseLon" value="77.5946" step="0.0001">
+                </div>
+                
+                <div class="control-group">
+                    <label>Emergency Latitude</label>
+                    <input type="number" id="emerLat" value="12.9352" step="0.0001">
+                </div>
+                
+                <div class="control-group">
+                    <label>Emergency Longitude</label>
+                    <input type="number" id="emerLon" value="77.6245" step="0.0001">
+                </div>
+                
+                <div class="control-group">
+                    <label>🚀 Drone Speed (km/h)</label>
+                    <input type="range" id="speed" min="20" max="80" value="40">
+                    <div class="slider-value"><span id="speedValue">40</span> km/h</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>🔋 Battery (%)</label>
+                    <input type="range" id="battery" min="30" max="100" value="100">
+                    <div class="slider-value"><span id="batteryValue">100</span>%</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>📦 Payload Weight (kg)</label>
+                    <input type="range" id="payload" min="1" max="10" value="3">
+                    <div class="slider-value"><span id="payloadValue">3</span> kg</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>🛩️ Number of Drones</label>
+                    <input type="range" id="fleet" min="1" max="5" value="2">
+                    <div class="slider-value"><span id="fleetValue">2</span></div>
+                </div>
+                
+                <div class="control-group">
+                    <label>🔑 OpenWeatherMap API Key</label>
+                    <input type="password" id="apiKey" placeholder="Optional">
+                </div>
+                
+                <button class="start-btn" onclick="startMission()">🚨 Start Emergency Mission</button>
+            </div>
+
+            <!-- Mission Display -->
+            <div class="mission-display">
+                <h2 style="margin-bottom: 20px; color: #16c5ff;">📊 Mission Details</h2>
+                
+                <div class="mission-info" id="missionInfo" style="display: none;">
+                    <div class="info-card">
+                        <div class="info-label">Distance</div>
+                        <div class="info-value"><span id="distance">0</span> km</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">ETA</div>
+                        <div class="info-value"><span id="eta">0</span> min</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Weather</div>
+                        <div class="info-value"><span id="weather">-</span></div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Temperature</div>
+                        <div class="info-value"><span id="temp">-</span>°C</div>
+                    </div>
+                </div>
+
+                <div id="statusMessage" class="status-message"></div>
+
+                <div class="map-container" id="mapContainer" style="display: none;">
+                    <div id="map"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update slider values
+        document.getElementById('speed').addEventListener('input', (e) => {
+            document.getElementById('speedValue').textContent = e.target.value;
+        });
+        document.getElementById('battery').addEventListener('input', (e) => {
+            document.getElementById('batteryValue').textContent = e.target.value;
+        });
+        document.getElementById('payload').addEventListener('input', (e) => {
+            document.getElementById('payloadValue').textContent = e.target.value;
+        });
+        document.getElementById('fleet').addEventListener('input', (e) => {
+            document.getElementById('fleetValue').textContent = e.target.value;
+        });
+
+        let map = null;
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = `status-message ${type}`;
+        }
+
+        function startMission() {
+            const data = {
+                base_lat: document.getElementById('baseLat').value,
+                base_lon: document.getElementById('baseLon').value,
+                emer_lat: document.getElementById('emerLat').value,
+                emer_lon: document.getElementById('emerLon').value,
+                speed: document.getElementById('speed').value,
+                battery: document.getElementById('battery').value,
+                payload: document.getElementById('payload').value,
+                fleet: document.getElementById('fleet').value,
+                api_key: document.getElementById('apiKey').value
+            };
+
+            fetch('/api/mission', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(r => r.json())
+            .then(result => {
+                document.getElementById('missionInfo').style.display = 'grid';
+                document.getElementById('mapContainer').style.display = 'block';
+                document.getElementById('distance').textContent = result.distance.toFixed(2);
+                document.getElementById('eta').textContent = result.time_required.toFixed(2);
+                document.getElementById('weather').textContent = result.weather;
+                document.getElementById('temp').textContent = result.temp.toFixed(1);
+                
+                showStatus(`✅ Mission started! Drone #${Math.floor(Math.random() * result.fleet) + 1} assigned.`, 'info');
+                
+                // Initialize map
+                if (!map) {
+                    map = L.map('map').setView([data.base_lat, data.base_lon], 13);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors',
+                        maxZoom: 19
+                    }).addTo(map);
+                } else {
+                    map.setView([data.base_lat, data.base_lon], 13);
+                    map.eachLayer(layer => {
+                        if (layer instanceof L.Marker || layer instanceof L.Polyline) {
+                            map.removeLayer(layer);
+                        }
+                    });
+                }
+                
+                // Add markers
+                L.marker([data.base_lat, data.base_lon], {
+                    title: 'Base Station'
+                }).addTo(map).bindPopup('Base Station');
+                
+                L.marker([data.emer_lat, data.emer_lon], {
+                    title: 'Emergency Location'
+                }).addTo(map).bindPopup('Emergency Location');
+                
+                // Add path
+                const pathCoords = result.path.map(p => [p[0], p[1]]);
+                L.polyline(pathCoords, {
+                    color: '#16c5ff',
+                    weight: 2,
+                    opacity: 0.7
+                }).addTo(map);
+            })
+            .catch(err => {
+                showStatus('❌ Error starting mission: ' + err.message, 'error');
+            });
+        }
+    </script>
+</body>
+</html>

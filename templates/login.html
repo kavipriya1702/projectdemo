@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soldier Login</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0f1c2e, #060b17);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+        .login-card {
+            width: 420px;
+            padding: 40px 35px;
+            background: linear-gradient(180deg, rgba(15,28,46,0.9), rgba(10,18,32,0.9));
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #9fb3c8;
+            margin-bottom: 28px;
+        }
+        .security-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(22, 197, 255, 0.12);
+            border: 1px solid rgba(22, 197, 255, 0.25);
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            color: #66e0ff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.55);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Soldier Login</h1>
+        <div class="subtitle">Emergency Medical Supply Control System</div>
+        <div class="security-box">
+            🔒 Secure Authentication Required
+        </div>
+        <form method="POST" action="/authenticate">
+            <button type="submit" class="login-btn">Secure Login</button>
+        </form>
+    </div>
+</body>
+</html>

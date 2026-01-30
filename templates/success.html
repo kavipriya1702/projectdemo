@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Success</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0f1c2e, #060b17);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+        .success-card {
+            width: 420px;
+            padding: 40px 35px;
+            background: linear-gradient(180deg, rgba(15,28,46,0.9), rgba(10,18,32,0.9));
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #16c5ff;
+        }
+        p {
+            color: #9fb3c8;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .success-btn {
+            flex: 1;
+            display: inline-block;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .success-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.55);
+        }
+        .success-btn.secondary {
+            background: linear-gradient(135deg, #16c5ff, #1b74ff);
+        }
+    </style>
+</head>
+<body>
+    <div class="success-card">
+        <h1>✓ Registration Successful!</h1>
+        <p>Welcome, <strong>{{ name }}</strong>!</p>
+        <p>Your soldier record has been registered successfully.</p>
+        <div class="button-group">
+            <a href="/" class="success-btn">Back to Login</a>
+            <a href="/drone" class="success-btn secondary">Go to Drone System</a>
+        </div>
+    </div>
+</body>
+</html>
